@@ -45,6 +45,13 @@ BINARY_SENSORS: tuple[DjiPowerBinaryDescription, ...] = (
         device_class=BinarySensorDeviceClass.PROBLEM,
         value_fn=lambda s: s.problem,
     ),
+    DjiPowerBinaryDescription(
+        key="light_on",
+        name="Light",
+        device_class=BinarySensorDeviceClass.LIGHT,
+        # Best-effort: Helligkeit > 0 gilt als an (off-State noch nicht sicher verifiziert)
+        value_fn=lambda s: None if s.light_brightness is None else s.light_brightness > 0,
+    ),
 )
 
 

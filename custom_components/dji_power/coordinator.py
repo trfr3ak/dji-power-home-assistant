@@ -44,6 +44,9 @@ class PowerSnapshot:
     charge_type: int | None = None
     mission_status: int | None = None
     problem: bool = False
+    # LED-Leuchte (aus device_state)
+    light_state: int | None = None
+    light_brightness: int | None = None
     # aus REST-Settings
     capacity_wh: int | None = None
     firmware: str | None = None
@@ -160,7 +163,19 @@ class DjiPowerCoordinator(DataUpdateCoordinator[PowerSnapshot]):
             self.async_set_updated_data(snapshot)
             return
 
-        if payload.get("method") != "device_osd" or not host:
+        method = payload.get("method")
+
+        # LED-Status kommt als 'device_state' (nur bei Änderung)
+        if method == "device_state":
+            light = (host.get("light") or {}).get("data") or {}
+            if light:
+                snapshot.light_state = _to_int(light.get("state"))
+                snapshot.light_brightness = _to_int(light.get("pwm_v"))
+                snapshot.last_updated = datetime.now(UTC)
+                self.async_set_updated_data(snapshot)
+            return
+
+        if method != "device_osd" or not host:
             return
 
         battery = host.get("battery") or {}

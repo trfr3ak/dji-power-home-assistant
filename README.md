@@ -30,6 +30,11 @@ Powerstation ⇄ DJI-Cloud-MQTT (TLS) ⇄ [diese Integration] ⇄ Home Assistant
 | Remaining time (min) | `host.battery.remain_time` |
 | Capacity (Wh), Firmware | REST-Settings |
 | Charging / Output active / Problem | abgeleitet |
+| Light / Light brightness / Light mode | `device_state.host.light` |
+
+> **Steuerung (Switches) nicht enthalten:** Die App→Gerät-Kommandos sind durch
+> DJIs Anti-Tamper (AppGuard, blockt u. a. Frida) nicht abgreifbar. Die LED-
+> und Port-Zustände werden daher nur **gelesen**, nicht geschaltet.
 
 Die einzelnen Anschluss-Zustände (AC/DC/USB) liegen als Attribut an
 *Output power* (`interfaces`).

@@ -94,6 +94,22 @@ SENSORS: tuple[DjiPowerSensorDescription, ...] = (
         value_fn=lambda s: s.firmware,
         entity_category=EntityCategory.DIAGNOSTIC,
     ),
+    DjiPowerSensorDescription(
+        key="light_brightness",
+        name="Light brightness",
+        native_unit_of_measurement=PERCENTAGE,
+        state_class=SensorStateClass.MEASUREMENT,
+        value_fn=lambda s: s.light_brightness,
+        icon="mdi:lightbulb-on",
+        entity_category=EntityCategory.DIAGNOSTIC,
+    ),
+    DjiPowerSensorDescription(
+        key="light_state",
+        name="Light mode",
+        value_fn=lambda s: s.light_state,
+        icon="mdi:lightbulb",
+        entity_category=EntityCategory.DIAGNOSTIC,
+    ),
 )
 
 
