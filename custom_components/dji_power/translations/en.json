@@ -1,0 +1,24 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "DJI Power Station",
+        "description": "Enter the credentials extracted from the DJI Home app. The user token is the full US_… value (long-lived while you stay logged in).",
+        "data": {
+          "user_token": "DJI user token (US_…)",
+          "device_sn": "Power station serial number",
+          "device_name": "Display name",
+          "locale": "Locale",
+          "api_url": "API URL"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Token invalid or expired. Re-extract the full US_… token.",
+      "cannot_connect": "Could not reach the DJI API (correct SN? internet?)."
+    },
+    "abort": {
+      "already_configured": "This power station is already configured."
+    }
+  }
+}

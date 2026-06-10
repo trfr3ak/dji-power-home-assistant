@@ -1,0 +1,13 @@
+{
+  "domain": "dji_power",
+  "name": "DJI Power Station",
+  "version": "0.1.0",
+  "documentation": "https://github.com/yourname/dji-power-home-assistant",
+  "issue_tracker": "https://github.com/yourname/dji-power-home-assistant/issues",
+  "codeowners": [],
+  "config_flow": true,
+  "iot_class": "cloud_push",
+  "integration_type": "device",
+  "requirements": ["paho-mqtt>=1.6.1"],
+  "loggers": ["paho"]
+}
